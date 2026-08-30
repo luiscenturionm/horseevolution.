@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Long Run — How the Horse Evolved</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root{
+  --bone:#F1E8D6;
+  --paper:#FBF6EC;
+  --sand-tint:#F5EEDC;
+  --ink:#2A2018;
+  --ink-soft:#6B5D4B;
+  --ochre:#B9803D;
+  --ochre-dark:#8F5F26;
+  --rust:#9C4F2E;
+  --clay:#C1793D;
+  --clay-dark:#93582A;
+  --gold-tint:#F1E3BE;
+  --gold-line:#B8923F;
+  --line:#D9C9A8;
+  --wrong-bg:#F3DCD2;
+  --right-bg:#EFE3BE;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--bone);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.55;}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px;}
+
+.top-bar{height:6px;width:100%;background:linear-gradient(90deg,#E7CB9E 0%,#C99757 50%,#E7CB9E 100%);}
+
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre-dark);font-weight:600;}
+.eyebrow.dot::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ochre-dark);margin-right:8px;vertical-align:middle;}
+
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:700;margin:0;color:var(--ink);}
+
+/* HERO with real video background */
+.hero{position:relative;overflow:hidden;min-height:420px;display:flex;align-items:center;border-bottom:3px solid var(--ochre);}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;}
+.hero-scrim{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg, rgba(42,32,24,.5) 0%, rgba(42,32,24,.68) 55%, rgba(42,32,24,.82) 100%);
+}
+.hero-content{position:relative;z-index:2;padding:70px 0;color:var(--bone);}
+.group-credit{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;color:#E4D9C2;margin-bottom:14px;}
+.group-credit span:not(:last-child)::after{content:'·';margin:0 8px;color:var(--ochre);}
+.hero h1{font-size:clamp(36px,6vw,60px);line-height:1.03;font-weight:900;margin-top:10px;color:#FBF6EC;}
+.hero .accent{color:#E7A96B;font-style:italic;font-weight:600;}
+.hero p.lede{max-width:600px;margin-top:18px;font-size:17px;color:#E4D9C2;}
+.tri-bar{margin-top:26px;height:4px;width:180px;border-radius:2px;background:linear-gradient(90deg,var(--ochre),var(--clay),var(--rust));}
+
+svg.hsym{display:none;}
+
+/* SECTION generic */
+section{padding:46px 0;}
+.section-head{margin-bottom:28px;}
+.section-head h2{font-size:clamp(24px,4vw,34px);}
+.section-head p{color:var(--ink-soft);margin-top:10px;max-width:640px;}
+
+.band-warm{background:var(--sand-tint);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.band-cream{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+
+/* TIMELINE (scrollable) */
+.timeline-scroll{display:flex;overflow-x:auto;gap:0;padding:6px 0 22px;}
+.stage{flex:0 0 200px;padding:0 18px 18px;border-right:1px dashed var(--line);position:relative;}
+.stage:last-child{border-right:none;}
+.stage .top-accent{height:4px;width:36px;border-radius:2px;margin-bottom:14px;background:var(--clay);}
+.stage .num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ochre-dark);letter-spacing:.08em;}
+.stage .icon-box{height:86px;display:flex;align-items:flex-end;justify-content:center;margin:14px 0 10px;}
+.stage .icon-box svg{fill:var(--ink);}
+.stage h3{font-size:19px;font-style:italic;margin-top:2px;}
+.stage .era{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-soft);margin-top:2px;}
+.stat-row{margin-top:12px;font-size:13px;color:var(--ink-soft);display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px;}
+.stat-row b{color:var(--ink);font-weight:600;}
+.stage p.note{font-size:13.5px;color:var(--ink-soft);margin-top:12px;}
+
+/* CALLOUT */
+.callout{background:var(--ink);color:var(--bone);border-radius:2px;padding:34px 36px;}
+.callout .eyebrow{color:var(--ochre);}
+.callout .eyebrow.dot::before{background:var(--ochre);}
+.callout h3{color:var(--bone);font-size:23px;margin-top:8px;max-width:620px;}
+.callout p{color:#D8CDB8;margin-top:12px;max-width:640px;}
+
+/* VIDEO (evolution explainer) */
+.video-frame{position:relative;padding-top:56.25%;height:0;overflow:hidden;border:2px solid var(--clay);background:#000;}
+.video-frame iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;}
+.video-note{margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--ink-soft);}
+
+/* QUIZ */
+.quiz-list{display:flex;flex-direction:column;gap:20px;margin-top:26px;}
+.q-card{background:var(--paper);border:1px solid var(--line);border-left-width:4px;border-left-style:solid;border-left-color:var(--ochre);padding:22px 24px;}
+.q-card:nth-child(even){border-left-color:var(--clay);}
+.q-card .q-num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ochre-dark);letter-spacing:.08em;}
+.q-card p.q-text{font-size:16.5px;font-weight:600;margin:8px 0 16px;}
+.opts{display:grid;gap:10px;}
+.opts.two-col{grid-template-columns:1fr 1fr;}
+.opt{text-align:left;border:1px solid var(--line);background:var(--bone);padding:11px 14px;border-radius:2px;font-family:'Inter',sans-serif;font-size:14.5px;color:var(--ink);cursor:pointer;transition:.15s;}
+.opt:hover{border-color:var(--ochre);}
+.opt.selected{border-color:var(--ochre-dark);background:#EFE0C6;}
+.opt.correct{background:var(--right-bg);border-color:var(--gold-line);font-weight:600;}
+.opt.incorrect{background:var(--wrong-bg);border-color:var(--rust);}
+.opt[disabled]{cursor:default;}
+.explain{display:none;margin-top:12px;font-size:13.5px;color:var(--ink-soft);border-left:2px solid var(--clay);padding-left:12px;}
+.explain.show{display:block;}
+
+.fill-sentence{font-size:16.5px;font-weight:600;line-height:1.9;}
+.blank-slot{display:inline-flex;align-items:center;justify-content:center;min-width:110px;height:34px;padding:0 10px;margin:0 4px;vertical-align:middle;border:2px dashed var(--clay);border-radius:3px;background:#F7ECD8;font-family:'Inter',sans-serif;font-weight:600;color:var(--clay-dark);}
+.blank-slot.filled{border-style:solid;background:#EFE0C6;border-color:var(--ochre-dark);color:var(--ochre-dark);}
+.blank-slot.correct{background:var(--right-bg);border-color:var(--gold-line);color:var(--ochre-dark);}
+.blank-slot.incorrect{background:var(--wrong-bg);border-color:var(--rust);color:var(--rust);}
+
+.word-bank-panel{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--clay);padding:16px 20px;margin-bottom:4px;}
+.word-bank-panel p{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-soft);margin:0 0 12px;}
+.word-bank{display:flex;flex-wrap:wrap;gap:10px;min-height:44px;}
+.word-chip{touch-action:none;user-select:none;background:#F7ECD8;border:1px solid var(--clay);color:var(--clay-dark);font-family:'Inter',sans-serif;font-weight:600;font-size:14px;padding:8px 14px;border-radius:20px;cursor:grab;}
+.word-chip.chosen{outline:2px solid var(--ochre-dark);}
+.word-chip:active{cursor:grabbing;}
+.word-chip.dragging{position:fixed;z-index:999;pointer-events:none;box-shadow:0 6px 16px rgba(0,0,0,.18);}
+
+.quiz-actions{margin-top:28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+button.check-btn{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;background:var(--rust);color:var(--bone);border:none;padding:14px 26px;cursor:pointer;}
+button.check-btn:hover{background:var(--ochre-dark);}
+button.check-btn:disabled{opacity:.55;cursor:default;}
+#result{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--ink-soft);}
+#result.done{font-weight:600;}
+#result.good{color:var(--ochre-dark);}
+#result.mid{color:var(--ink);}
+#result.low{color:var(--rust);}
+
+footer{border-top:3px solid var(--ochre);padding:26px 0 50px;}
+.video-credit{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-soft);}
+
+@media(max-width:640px){
+  .hero-content{padding:50px 0;}
+  section{padding:36px 0;}
+  .callout{padding:26px 20px;}
+  .opts.two-col{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar"></div>
+
+<svg class="hsym"><defs>
+<symbol id="horseIcon" viewBox="0 0 240 180">
+  <!-- back leg, angled back -->
+  <polygon points="70,116 82,116 65,160 55,158"/>
+  <polygon points="55,158 65,160 58,168 50,164"/>
+  <!-- back leg, vertical -->
+  <polygon points="82,118 96,118 92,168 80,166"/>
+  <polygon points="80,166 92,168 86,176 76,172"/>
+  <!-- tail -->
+  <polygon points="65,95 40,105 30,130 42,145 38,165 55,150 58,125 68,100"/>
+  <!-- body -->
+  <ellipse cx="110" cy="108" rx="48" ry="24"/>
+  <!-- front leg, standing -->
+  <polygon points="126,112 138,112 136,166 124,164"/>
+  <polygon points="124,164 136,166 130,174 120,170"/>
+  <!-- front leg, raised & bent -->
+  <polygon points="144,110 156,110 152,138 142,136"/>
+  <polygon points="142,136 152,138 168,150 156,158 146,150 140,144"/>
+  <polygon points="146,150 156,158 150,164 142,158"/>
+  <!-- neck -->
+  <polygon points="126,100 145,60 160,25 176,20 165,50 148,90"/>
+  <!-- mane -->
+  <polygon points="148,55 155,42 158,54"/>
+  <polygon points="153,42 159,30 161,42"/>
+  <polygon points="158,30 163,20 164,30"/>
+  <!-- head -->
+  <polygon points="165,20 182,14 205,24 216,48 204,58 190,52 178,40 168,30"/>
+  <!-- ear -->
+  <polygon points="173,12 179,1 185,14"/>
+</symbol>
+</defs></svg>
+
+<header class="hero">
+  <video class="hero-video" autoplay muted loop playsinline
+    poster="https://images.pexels.com/videos/3987730/pexels-photo-3987730.jpeg?auto=compress&cs=tinysrgb&h=900&fit=crop">
+    <source src="https://videos.pexels.com/video-files/3987730/3987730-hd_1920_1080_24fps.mp4" type="video/mp4">
+  </video>
+  <div class="hero-scrim"></div>
+  <div class="wrap hero-content">
+    <div class="group-credit">
+      <span>Luis Centurión</span><span>Mathias Arijón</span><span>Romina Scopise</span><span>Bruno Curbelo</span>
+    </div>
+    <span class="eyebrow dot" style="color:#E7A96B;">Paleontology · Fossil Record</span>
+    <h1>The Long Run:<br><span class="accent">How the Horse Evolved</span></h1>
+    <p class="lede">Fifty-five million years ago, the ancestor of today's horse was a small, forest-dwelling animal with four toes on each front foot. Watch the video below, then answer the quiz to show what you learned.</p>
+    <div class="tri-bar"></div>
+  </div>
+</header>
+
+<div class="band-warm">
+  <div class="wrap">
+    <section>
+      <div class="section-head">
+        <span class="eyebrow dot">Five stages</span>
+        <h2>From a small forest animal to a running grassland athlete</h2>
+        <p>Scroll sideways through the five stages below — each one is a real change in size, feet, and teeth.</p>
+      </div>
+      <div class="timeline-scroll">
+
+        <div class="stage">
+          <div class="top-accent"></div>
+          <span class="num">STAGE 1</span>
+          <div class="icon-box"><svg viewBox="0 0 240 180" width="48" height="36"><use href="#horseIcon"/></svg></div>
+          <h3>Eohippus</h3>
+          <div class="era">~55 million years ago</div>
+          <div class="stat-row"><span>Size</span><b>Small dog / fox</b></div>
+          <div class="stat-row"><span>Front toes</span><b>4</b></div>
+          <div class="stat-row"><span>Diet</span><b>Soft leaves</b></div>
+          <p class="note">Lived in warm, thick forests. Also called the "dawn horse."</p>
+        </div>
+
+        <div class="stage">
+          <div class="top-accent"></div>
+          <span class="num">STAGE 2</span>
+          <div class="icon-box"><svg viewBox="0 0 240 180" width="60" height="45"><use href="#horseIcon"/></svg></div>
+          <h3>Mesohippus</h3>
+          <div class="era">~35 million years ago</div>
+          <div class="stat-row"><span>Size</span><b>Small deer</b></div>
+          <div class="stat-row"><span>Front toes</span><b>3</b></div>
+          <div class="stat-row"><span>Diet</span><b>Leaves &amp; shrubs</b></div>
+          <p class="note">Still a forest animal, but slightly bigger and faster.</p>
+        </div>
+
+        <div class="stage">
+          <div class="top-accent"></div>
+          <span class="num">STAGE 3</span>
+          <div class="icon-box"><svg viewBox="0 0 240 180" width="72" height="54"><use href="#horseIcon"/></svg></div>
+          <h3>Merychippus</h3>
+          <div class="era">~17 million years ago</div>
+          <div class="stat-row"><span>Size</span><b>Small pony</b></div>
+          <div class="stat-row"><span>Front toes</span><b>3 (1 main)</b></div>
+          <div class="stat-row"><span>Diet</span><b>Grass</b></div>
+          <p class="note">Forests were shrinking as open grassland spread. Teeth grew taller to grind tough grass.</p>
+        </div>
+
+        <div class="stage">
+          <div class="top-accent"></div>
+          <span class="num">STAGE 4</span>
+          <div class="icon-box"><svg viewBox="0 0 240 180" width="84" height="63"><use href="#horseIcon"/></svg></div>
+          <h3>Pliohippus</h3>
+          <div class="era">~12 million years ago</div>
+          <div class="stat-row"><span>Size</span><b>Close to modern horse</b></div>
+          <div class="stat-row"><span>Front toes</span><b>1 (true hoof)</b></div>
+          <div class="stat-row"><span>Diet</span><b>Grass</b></div>
+          <p class="note">Long legs and a single hoof made fast running on open plains possible.</p>
+        </div>
+
+        <div class="stage">
+          <div class="top-accent"></div>
+          <span class="num">STAGE 5</span>
+          <div class="icon-box"><svg viewBox="0 0 240 180" width="96" height="72"><use href="#horseIcon"/></svg></div>
+          <h3>Equus</h3>
+          <div class="era">~4 million years ago → today</div>
+          <div class="stat-row"><span>Size</span><b>Modern horse size</b></div>
+          <div class="stat-row"><span>Front toes</span><b>1</b></div>
+          <div class="stat-row"><span>Diet</span><b>Grass</b></div>
+          <p class="note">The only genus of this family that survived. All modern horses, donkeys, and zebras belong to it.</p>
+        </div>
+
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="wrap">
+  <section>
+    <div class="callout">
+      <span class="eyebrow dot">Important idea</span>
+      <h3>Evolution is not a straight line.</h3>
+      <p>It is easy to imagine one animal turning neatly into the next, like steps on a ladder. In reality, the horse family was more like a bush with many branches. Many of those branches went extinct. Equus, the modern horse, is simply the one branch that survived.</p>
+    </div>
+  </section>
+</div>
+
+<div class="band-cream">
+  <div class="wrap">
+    <section id="video">
+      <div class="section-head">
+        <span class="eyebrow dot">Watch first</span>
+        <h2>Evolution of Horses</h2>
+        <p>Watch the video below carefully — the quiz questions are based directly on it.</p>
+      </div>
+      <div class="video-frame">
+        <iframe src="https://www.youtube-nocookie.com/embed/OR53X_d6WdQ" title="Evolution of Horses" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <p class="video-note">"Evolution of Horses" — Brianna McHorse, paleobiologist, Harvard University</p>
+    </section>
+  </div>
+</div>
+
+<div class="wrap">
+  <section id="quiz">
+    <div class="section-head">
+      <span class="eyebrow dot">Now it's your turn</span>
+      <h2>Quiz: Test What You Remember</h2>
+      <p>12 questions, 12 points. Answer everything, then click "Check answers" at the bottom.</p>
+    </div>
+
+    <div class="quiz-list" id="quizList"></div>
+
+    <div class="quiz-actions">
+      <button class="check-btn" id="checkBtn">Check answers</button>
+      <span id="result"></span>
+    </div>
+  </section>
+
+  <footer>
+    <div class="video-credit">Video sources: YouTube — "Evolution of Horses" by Brianna McHorse · Background footage via Pexels</div>
+  </footer>
+</div>
+
+<script>
+const items = [
+  { type:'tf', q:"Eohippus, the earliest horse ancestor, lived in open grasslands.",
+    correct:1,
+    explain:"False — Eohippus lived in thick forests and ate soft leaves, not grass." },
+  { type:'tf', q:"Modern horses are the only surviving branch of the horse family tree; all the others are extinct.",
+    correct:0,
+    explain:"True — Equus is the only genus of this family alive today." },
+  { type:'tf', q:"Horse teeth became taller and stronger because grasslands spread and grass is tougher to chew than soft leaves.",
+    correct:0,
+    explain:"True — grass wears teeth down faster, so taller (high-crowned) teeth were an advantage." },
+  { type:'tf', q:"The video shows horse evolution as a straight line, where each animal is a direct, perfect improvement on the last.",
+    correct:1,
+    explain:"False — it looks more like a branching bush, with many extinct side-lines." },
+
+  { type:'mc', q:"What was the name of the earliest horse ancestor shown in the video?",
+    options:["Equus","Eohippus","Pliohippus","Mesohippus"], correct:1,
+    explain:"Eohippus, the \"dawn horse,\" is the earliest ancestor shown in the video." },
+  { type:'mc', q:"How many toes did Eohippus have on its front feet?",
+    options:["One","Two","Four","Five"], correct:2,
+    explain:"Eohippus had four toes on each front foot and three on each back foot." },
+  { type:'mc', q:"What environmental change pushed horses toward longer legs and fewer toes?",
+    options:["Forests grew much bigger","Open grasslands spread and replaced forests","Sea levels rose everywhere","The climate became a rainforest"], correct:1,
+    explain:"As grasslands spread, running fast on open, flat ground became more useful than moving through forest." },
+  { type:'mc', q:"Which genus is the only one from this family that survived to today?",
+    options:["Mesohippus","Merychippus","Equus","Pliohippus"], correct:2,
+    explain:"Equus is the only surviving genus. It includes modern horses, donkeys, and zebras." },
+
+  { type:'fill', pre:"Millions of years ago, the ancestors of horses lived in thick", post:"and ate soft leaves.",
+    answer:"forests",
+    explain:"Eohippus lived in forests, not open grassland." },
+  { type:'fill', pre:"As the climate changed, open", post:"spread and replaced much of the forest.",
+    answer:"grasslands",
+    explain:"The spread of grasslands is the key environmental change in the video." },
+  { type:'fill', pre:"Horses'", post:"grew taller so they could grind tough grass instead of soft leaves.",
+    answer:"teeth",
+    explain:"Taller (high-crowned) teeth let horses eat tough grass without wearing them down." },
+  { type:'fill', pre:"Over time, horses' many", post:"were reduced to a single strong hoof on each foot.",
+    answer:"toes",
+    explain:"Multiple toes were gradually reduced to one central hoofed toe per foot." }
+];
+
+const wordBankWords = ["forests","grasslands","teeth","toes","hooves","Equus"];
+
+const list = document.getElementById('quizList');
+let fillBankInserted = false;
+
+items.forEach((item, idx) => {
+  if (item.type === 'fill' && !fillBankInserted) {
+    const bankPanel = document.createElement('div');
+    bankPanel.className = 'word-bank-panel';
+    bankPanel.innerHTML = '<p>Drag each word into the correct blank below. Not all words are used.</p>';
+    const bank = document.createElement('div');
+    bank.className = 'word-bank';
+    bank.id = 'wordBank';
+    shuffle(wordBankWords).forEach(word => bank.appendChild(makeChip(word)));
+    bankPanel.appendChild(bank);
+    list.appendChild(bankPanel);
+    fillBankInserted = true;
+  }
+
+  const card = document.createElement('div');
+  card.className = 'q-card';
+
+  const num = document.createElement('span');
+  num.className = 'q-num';
+  num.textContent = 'QUESTION ' + (idx + 1) + ' / ' + items.length;
+  card.appendChild(num);
+
+  if (item.type === 'tf' || item.type === 'mc') {
+    const qText = document.createElement('p');
+    qText.className = 'q-text';
+    qText.textContent = item.q;
+    card.appendChild(qText);
+
+    const opts = document.createElement('div');
+    opts.className = 'opts' + (item.type === 'tf' ? ' two-col' : '');
+    const optionLabels = item.type === 'tf' ? ['True','False'] : item.options;
+
+    card.dataset.type = item.type;
+    card.dataset.correct = item.correct;
+    card.dataset.answered = '-1';
+
+    optionLabels.forEach((label, oi) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt';
+      btn.type = 'button';
+      btn.textContent = label;
+      btn.addEventListener('click', () => {
+        opts.querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
+        btn.classList.add('selected');
+        card.dataset.answered = oi;
+      });
+      opts.appendChild(btn);
+    });
+    card.appendChild(opts);
+
+  } else if (item.type === 'fill') {
+    card.dataset.type = 'fill';
+    card.dataset.answer = item.answer;
+
+    const sentence = document.createElement('p');
+    sentence.className = 'fill-sentence';
+    const pre = document.createTextNode(item.pre + ' ');
+    const blank = document.createElement('span');
+    blank.className = 'blank-slot';
+    blank.textContent = '_____';
+    const post = document.createTextNode(' ' + item.post);
+    sentence.appendChild(pre);
+    sentence.appendChild(blank);
+    sentence.appendChild(post);
+    card.appendChild(sentence);
+  }
+
+  const explain = document.createElement('p');
+  explain.className = 'explain';
+  explain.textContent = item.explain;
+  card.appendChild(explain);
+
+  list.appendChild(card);
+  card._explainEl = explain;
+});
+
+function shuffle(arr){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function makeChip(word){
+  const chip = document.createElement('span');
+  chip.className = 'word-chip';
+  chip.textContent = word;
+  chip.dataset.word = word;
+  chip.addEventListener('pointerdown', onChipPointerDown);
+  return chip;
+}
+
+let dragState = null;
+
+function onChipPointerDown(e){
+  const chip = e.currentTarget;
+  const rect = chip.getBoundingClientRect();
+  dragState = { chip, offsetX: e.clientX - rect.left, offsetY: e.clientY - rect.top, moved:false };
+  chip.setPointerCapture(e.pointerId);
+  chip.style.width = rect.width + 'px';
+  chip.addEventListener('pointermove', onChipPointerMove);
+  chip.addEventListener('pointerup', onChipPointerUp);
+}
+
+function onChipPointerMove(e){
+  if (!dragState) return;
+  const { chip, offsetX, offsetY } = dragState;
+  if (!dragState.moved){
+    dragState.moved = true;
+    chip.classList.add('dragging');
+    document.body.appendChild(chip);
+  }
+  chip.style.left = (e.clientX - offsetX) + 'px';
+  chip.style.top = (e.clientY - offsetY) + 'px';
+}
+
+function onChipPointerUp(e){
+  if (!dragState) return;
+  const { chip } = dragState;
+  chip.removeEventListener('pointermove', onChipPointerMove);
+  chip.removeEventListener('pointerup', onChipPointerUp);
+
+  if (!dragState.moved){
+    document.querySelectorAll('.word-chip.chosen').forEach(c => { if (c!==chip) c.classList.remove('chosen'); });
+    chip.classList.toggle('chosen');
+    dragState = null;
+    return;
+  }
+
+  chip.classList.remove('dragging');
+  chip.style.position = '';
+  chip.style.left = '';
+  chip.style.top = '';
+  chip.style.width = '';
+
+  chip.style.visibility = 'hidden';
+  const under = document.elementFromPoint(e.clientX, e.clientY);
+  chip.style.visibility = '';
+
+  const targetBlank = under ? under.closest('.blank-slot') : null;
+
+  if (targetBlank && targetBlank.dataset.filled !== 'true') {
+    placeChipInBlank(chip, targetBlank);
+  } else if (targetBlank && targetBlank.dataset.filled === 'true') {
+    const occupant = targetBlank.querySelector('.word-chip');
+    if (occupant) returnChipToBank(occupant);
+    placeChipInBlank(chip, targetBlank);
+  } else {
+    returnChipToBank(chip);
+  }
+  dragState = null;
+}
+
+function placeChipInBlank(chip, blank){
+  document.querySelectorAll('.blank-slot').forEach(b => {
+    if (b.dataset.filled === 'true' && b.querySelector('.word-chip') === chip){
+      b.dataset.filled = 'false';
+      b.classList.remove('filled');
+      b.textContent = '_____';
+    }
+  });
+  blank.textContent = '';
+  blank.appendChild(chip);
+  blank.dataset.filled = 'true';
+  blank.classList.add('filled');
+  chip.classList.remove('chosen');
+}
+
+function returnChipToBank(chip){
+  const bank = document.getElementById('wordBank');
+  bank.appendChild(chip);
+  chip.classList.remove('chosen');
+}
+
+document.addEventListener('click', (e) => {
+  const blank = e.target.closest('.blank-slot');
+  if (!blank) return;
+  const chosen = document.querySelector('.word-chip.chosen');
+  if (chosen && blank.dataset.filled !== 'true'){
+    placeChipInBlank(chosen, blank);
+  } else if (blank.dataset.filled === 'true' && !chosen){
+    const occupant = blank.querySelector('.word-chip');
+    if (occupant){
+      blank.dataset.filled = 'false';
+      blank.classList.remove('filled');
+      blank.textContent = '_____';
+      returnChipToBank(occupant);
+    }
+  }
+});
+
+document.getElementById('checkBtn').addEventListener('click', () => {
+  let score = 0;
+  const cards = list.querySelectorAll('.q-card');
+
+  cards.forEach(card => {
+    const type = card.dataset.type;
+    if (type === 'tf' || type === 'mc') {
+      const correctIdx = parseInt(card.dataset.correct, 10);
+      const answeredIdx = parseInt(card.dataset.answered, 10);
+      const opts = card.querySelectorAll('.opt');
+      opts.forEach((o, i) => {
+        o.disabled = true;
+        if (i === correctIdx) o.classList.add('correct');
+        if (i === answeredIdx && i !== correctIdx) o.classList.add('incorrect');
+      });
+      if (answeredIdx === correctIdx) score++;
+    } else if (type === 'fill') {
+      const blank = card.querySelector('.blank-slot');
+      const chip = blank.querySelector('.word-chip');
+      const given = chip ? chip.dataset.word.trim().toLowerCase() : '';
+      const correctWord = card.dataset.answer.trim().toLowerCase();
+      if (given === correctWord) {
+        blank.classList.add('correct');
+        score++;
+      } else {
+        blank.classList.add('incorrect');
+        if (!chip) blank.textContent = '_____ (' + card.dataset.answer + ')';
+      }
+      if (chip) chip.style.cursor = 'default';
+    }
+    card._explainEl.classList.add('show');
+  });
+
+  const resultEl = document.getElementById('result');
+  resultEl.classList.add('done');
+  resultEl.classList.add(score === items.length ? 'good' : score >= items.length - 3 ? 'mid' : 'low');
+  resultEl.textContent = 'Score: ' + score + ' / ' + items.length +
+    (score === items.length ? ' — Excellent!' : score >= items.length - 3 ? ' — Good job!' : ' — Watch the video again and try once more.');
+  document.getElementById('checkBtn').disabled = true;
+});
+</script>
+
+</body>
+</html>
